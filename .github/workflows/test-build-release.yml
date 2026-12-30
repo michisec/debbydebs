@@ -122,26 +122,26 @@ jobs:
           mv build/app/outputs/bundle/${{ steps.build_options.outputs.flavor }}Release/app-${{ steps.build_options.outputs.flavor }}-release.aab ../build-artifacts/DebbyDebs_${{ steps.build_options.outputs.version_name }}.aab
 
       - name: Upload APK
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: DebbyDebs ${{ steps.build_options.outputs.version_name }} APK
           path: build-artifacts/DebbyDebs_${{ steps.build_options.outputs.version_name }}.apk
 
       - name: Upload app bundle
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: DebbyDebs ${{ steps.build_options.outputs.version_name }} AAB
           path: build-artifacts/DebbyDebs_${{ steps.build_options.outputs.version_name }}.aab
 
       - name: Upload symbols file
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: DebbyDebs ${{ steps.build_options.outputs.version_name }} Symbols
           path: app/build/app/symbols
 
       - name: Upload size analysis apk
         if: contains(github.event.pull_request.labels.*.name, '🧐 Size Analysis')
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Size Analysis APK ARM64
           path: /home/runner/.flutter-devtools/apk-code-size-analysis_01.json
